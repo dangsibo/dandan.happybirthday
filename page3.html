@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星光收集 · 生日游戏</title>
+  <meta name="description" content="限时收集暖金色的星星，三关小游戏——张译丹 16 岁生日快乐。">
+  <meta name="theme-color" content="#1b1513">
+
+  <!-- 星形 favicon（内联 SVG，离线可用） -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d9b46f' d='M12 2l2.94 6.06 6.62.86-4.87 4.58 1.24 6.57L12 16.9 6.07 20.07l1.24-6.57L2.44 8.92l6.62-.86z'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts：Inter + Noto Sans SC；离线时回退本地字体栈 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 标记 JS 可用（用于页面淡入系统）；无 JS 时 noscript 兜底保持可见 -->
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>html.js body{opacity:1 !important;transform:none !important}</style></noscript>
+
+  <script src="app.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+
+  <!-- 氛围：柔和光晕（本页不放装饰星，避免与游戏星星混淆） -->
+  <div class="halo halo--gold" style="top:-140px; right:8%; width:360px; height:360px;" aria-hidden="true"></div>
+  <div class="halo halo--rose" style="bottom:8%; left:5%; width:300px; height:300px;" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <header class="container page-nav">
+      <a class="btn btn--ghost" href="page2.html">
+        <span aria-hidden="true">←</span>
+        返回 page2
+      </a>
+      <span class="eyebrow" aria-hidden="true">Star Hunt ✦</span>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="center stack">
+
+          <p class="eyebrow reveal" style="--d:.05s">Star Hunt · 星光收集</p>
+
+          <h1 class="h2 shimmer reveal" style="--d:.15s">收集星光，点亮第三份祝福</h1>
+
+          <!-- 实时数据：关卡 / 得分 / 目标 / 时间（game.js 更新） -->
+          <div class="game-head reveal" style="--d:.25s">
+            <div class="stat">
+              <span class="stat__label">关卡</span>
+              <span class="stat__value" id="level-value">1 / 3</span>
+            </div>
+            <div class="stat stat--score">
+              <span class="stat__label">得分</span>
+              <span class="stat__value" id="score-value">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">目标</span>
+              <span class="stat__value" id="target-value">10</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">时间</span>
+              <span class="stat__value" id="time-value">15 秒</span>
+            </div>
+          </div>
+
+          <!-- 游戏舞台：暗夜星野，星星由 game.js 随机生成并收集；
+               进入页面即开始倒计时 -->
+          <div class="reveal" style="--d:.35s">
+            <div class="game-stage" id="game-stage" tabindex="-1"></div>
+            <p class="game-tip">点击暖金色的星星——每关限时 15 / 20 / 25 秒，目标 10 / 15 / 20 ✦</p>
+          </div>
+
+          <!-- 重置：分数、关卡、倒计时与场上星星全部复位 -->
+          <div class="btn-row reveal" style="--d:.45s">
+            <button class="btn" id="reset-btn" type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 4v6h-6"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              重新开始
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Happy Birthday ✦ 16 ✦ 2027</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 弹窗（自定义，非原生 alert；由 game.js 填充内容与控制流程）
+       过关：主按钮推进下一关 / 重新开始；
+       超时：主按钮“重新挑战本关” + 次按钮“重新开始”；
+       弹窗内始终提供“返回 page2”入口，任何状态都能安全离开。 -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal card">
+      <div class="modal__star" aria-hidden="true">✦</div>
+      <h2 class="modal__title" id="modal-title">第一关 · 完成</h2>
+      <p class="modal__text" id="modal-text">第一簇星光已经落进你手里——好事的开关，从这一刻打开。</p>
+      <div class="btn-row">
+        <button class="btn btn--primary" id="modal-btn" type="button">
+          <span id="modal-btn-label">进入第二关</span>
+        </button>
+        <button class="btn btn--ghost is-hidden" id="modal-btn-alt" type="button">
+          <span id="modal-btn-alt-label">重新开始</span>
+        </button>
+      </div>
+      <div class="modal__back-row">
+        <a class="btn btn--ghost" href="page2.html">
+          <span aria-hidden="true">←</span>
+          返回 page2
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

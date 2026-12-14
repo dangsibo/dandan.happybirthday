@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>张译丹 · 生日快乐</title>
+  <meta name="description" content="张译丹 16 岁生日快乐——2027 年，一个新的开始。">
+  <meta name="theme-color" content="#1b1513">
+
+  <!-- 星形 favicon（内联 SVG，离线可用） -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d9b46f' d='M12 2l2.94 6.06 6.62.86-4.87 4.58 1.24 6.57L12 16.9 6.07 20.07l1.24-6.57L2.44 8.92l6.62-.86z'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts：Inter + Noto Sans SC；离线时回退本地字体栈 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 标记 JS 可用（用于页面淡入系统）；无 JS 时 noscript 兜底保持可见 -->
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>html.js body{opacity:1 !important;transform:none !important}</style></noscript>
+
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- 氛围：柔和光晕与点缀星（纯装饰） -->
+  <div class="halo halo--gold" style="top:-140px; right:6%; width:360px; height:360px;" aria-hidden="true"></div>
+  <div class="halo halo--rose" style="bottom:10%; left:4%; width:300px; height:300px;" aria-hidden="true"></div>
+  <span class="decor-star" style="top:20%; left:12%; --s:14px; --d:0s;" aria-hidden="true">✦</span>
+  <span class="decor-star" style="top:34%; right:10%; --s:11px; --d:0.8s;" aria-hidden="true">✦</span>
+  <span class="decor-star" style="top:66%; left:16%; --s:10px; --d:1.6s;" aria-hidden="true">✦</span>
+  <span class="decor-star" style="top:72%; right:14%; --s:13px; --d:2.4s;" aria-hidden="true">✦</span>
+
+  <div class="page">
+    <main class="section">
+      <div class="container">
+        <div class="center stack">
+
+          <p class="eyebrow reveal" style="--d:.05s">Happy Birthday · 16</p>
+
+          <!-- 主标题：暖金闪光扫过字形 + 呼吸光晕 -->
+          <h1 class="display shimmer title-glow reveal" style="--d:.15s">张译丹 生日快乐</h1>
+
+          <p class="lead reveal" style="--d:.25s">16 years old · happy birthday</p>
+
+          <!-- 纯 CSS 蛋糕：蜡烛 + 柔和火焰 -->
+          <div class="cake-scene reveal" style="--d:.35s">
+            <div class="cake" id="cake" role="img" aria-label="一个点着蜡烛的生日蛋糕，火焰正在轻轻摇曳">
+              <div class="cake__plate"></div>
+              <div class="tier tier--bottom">
+                <div class="tier__frost"></div>
+                <div class="tier__band"></div>
+              </div>
+              <div class="tier tier--top">
+                <div class="tier__frost"></div>
+                <div class="candle" aria-hidden="true">
+                  <div class="candle__halo"></div>
+                  <div class="flame"><div class="flame__core"></div></div>
+                  <div class="cake__smoke"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 吹蜡烛 + 播放生日歌：
+               麦克风权限只在点击“吹蜡烛”后请求，由你手动选择“允许”；
+               拒绝 / 不支持时点击可直接吹灭。 -->
+          <div class="btn-row reveal" style="--d:.45s">
+            <button class="btn" id="blow-btn" type="button" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 8h9a2 2 0 1 0-2-2"/>
+                <path d="M3 12h13a2.5 2.5 0 1 1-2.5 2.5"/>
+                <path d="M3 16h6a2 2 0 1 1-2 2"/>
+              </svg>
+              <span id="blow-label">吹蜡烛</span>
+            </button>
+            <button class="btn" id="song-btn" type="button" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+              <span id="song-label">播放生日歌</span>
+            </button>
+          </div>
+
+          <p class="blow-hint" id="blow-hint">许个愿吧——然后轻轻把它吹灭</p>
+
+          <!-- 祝福语轮播（app.js 每约 3.6 秒淡入淡出切换；无 JS 时显示首条） -->
+          <div class="blessing" aria-live="polite">
+            <p class="blessing__text is-active" id="blessing-text">十六岁的你，正站在一段很美的风景前面。</p>
+          </div>
+
+          <!-- 装饰分隔线 -->
+          <div class="ornament reveal" style="--d:.68s" aria-hidden="true">✦</div>
+
+          <div class="reveal" style="--d:.72s">
+            <a class="btn btn--primary" href="page2.html">
+              Next Chapter
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Happy Birthday ✦ 16 ✦ 2027</p>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
